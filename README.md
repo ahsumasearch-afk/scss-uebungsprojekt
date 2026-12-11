@@ -15,7 +15,7 @@ Installiert werden muss nur ein Sass-Kompiler.
 
 ```
 scss-uebungsprojekt/
-├── AUFGABE.md        ← Aufgabenstellung in 14 Schritten, mit Checkliste
+├── AUFGABE.md        ← Aufgabenstellung in 15 Schritten, mit Checkliste
 ├── SPICKZETTEL.md    ← SCSS von Variablen bis @each, mit Fehlertabelle
 ├── MEDIEN.md         ← alle Bilder und Icons mit Einbinde-Code
 ├── medien.html       ← dieselbe Übersicht zum Anschauen
@@ -24,8 +24,8 @@ scss-uebungsprojekt/
 ├── start/            ← hier arbeitet der Schüler
 │   ├── index.html    ← Kopf und Fuß fertig, Abschnitte als Aufgabe
 │   ├── werkstatt.html · verleih.html · ueber-uns.html · kontakt.html
-│   ├── scss/         ← Variablen, Mixins und Basis fertig; stil.scss zur Hälfte
-│   ├── css/stil.css  ← wird erzeugt, nie von Hand bearbeiten
+│   ├── scss/         ← Variablen und Basis fertig; Mixins und style.scss sind Aufgabe
+│   ├── css/style.css  ← wird erzeugt, nie von Hand bearbeiten
 │   └── img/ (17) · icons/ (15)
 └── index.html        ← Einstieg mit den Screenshots
 ```
@@ -53,8 +53,8 @@ in `vorschau/`.
 | Teildateien und `@use` | drei Grunddateien, eingebunden mit Kürzel |
 | Verschachtelung und `&` | alle Komponenten |
 | BEM | `.merkmal`, `.merkmal__icon`, `.marke--verleih` |
-| Mixins mit Parametern | `flaeche()`, `kasten()`, `anheben()` |
-| Mixin mit `@content` | `ab("lg")` ersetzt jede eigene Media Query |
+| Mixins mit Parametern | `flaeche()`, `kasten()`, `anheben()` – schreibt er selbst |
+| Mixin mit `@content` | `ab("lg")` ersetzt jede eigene Media Query – schreibt er selbst |
 | Maps und `@each` | aus `$akzente` entstehen Hilfsklassen von allein |
 | Interpolation `#{…}` | Sass-Variable in eine CSS-Variable schreiben |
 | CSS-Grid an einer Stelle | Öffnungszeiten als `dl` mit zwei Spalten |
@@ -65,14 +65,13 @@ und das Umfärben über `--bs-*`-Variablen statt `!important`.
 
 ## Sass starten
 
-Im Ordner `start/`:
+In VS Code: Erweiterung „Live Sass Compiler" installieren, als Zielordner `css`
+eintragen und unten auf „Watch Sass" klicken. Im Terminal ginge auch:
 
 ```bash
 npm install -g sass
-sass --watch scss/stil.scss css/stil.css
+sass --watch scss/style.scss css/style.css
 ```
-
-Alternativ die VS-Code-Erweiterung „Live Sass Compiler" mit `css` als Zielordner.
 
 ## Loslegen
 

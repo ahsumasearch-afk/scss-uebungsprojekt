@@ -4,7 +4,7 @@ Du baust die Website einer Fahrradwerkstatt nach: eine Startseite und vier
 Unterseiten. Neu gegenüber den letzten beiden Projekten ist **SCSS** – du
 schreibst also kein CSS mehr direkt, sondern lässt es erzeugen.
 
-**Zeitrahmen:** 14–18 Stunden, gut auf mehrere Termine aufteilbar.
+**Zeitrahmen:** 16 Stunden (2 Arbeitstage), gut auf mehrere Tage aufteilbar.
 **Voraussetzung:** HTML, CSS und die Bootstrap-Grundlagen aus dem Hostel-Projekt.
 
 ---
@@ -27,8 +27,9 @@ frag nach.
 **Was dir schon gegeben ist:**
 
 - alle Bilder und Icons in `start/img/` und `start/icons/`
-- `_variablen.scss`, `_mixins.scss` und `_basis.scss` – vollständig
-- in `stil.scss` die Abschnitte 2 und 3 als Vorlage
+- `_variablen.scss` und `_basis.scss` – vollständig
+- `_mixins.scss` – leer, nur mit Beschreibung: die vier Mixins schreibst du selbst
+- in `style.scss` die Abschnitte 2 und 3 als Vorlage
 - in `index.html` Kopf und Fuß als Vorlage
 - das JavaScript für Modal und Formularprüfung
 
@@ -36,45 +37,61 @@ frag nach.
 
 ## Schritt 0 – Sass zum Laufen bringen
 
-SCSS versteht kein Browser. Es muss vorher in CSS übersetzt werden. Such dir
-**einen** Weg aus:
+SCSS versteht kein Browser. Es muss vorher in CSS übersetzt werden.
 
-**A — im Terminal** (empfohlen, einmal installieren):
+In VS Code: Erweiterung **„Live Sass Compiler"** installieren, in den
+Einstellungen als Ziel `css` eintragen und unten in der Leiste auf
+**„Watch Sass"** klicken. Ab jetzt entsteht bei jedem Speichern neues CSS.
 
-```bash
-npm install -g sass
-```
+Teste, ob es läuft: Ändere in `_variablen.scss` `$petrol-dunkel` auf `#ff0000`,
+speichere, lade `index.html` neu. Ist die Leiste oben rot, passt alles – dann
+den Wert wieder zurücksetzen.
 
-Danach im Ordner `start/` starten und laufen lassen:
-
-```bash
-sass --watch scss/stil.scss css/stil.css
-```
-
-**B — in VS Code:** Erweiterung „Live Sass Compiler" installieren, in den
-Einstellungen als Ziel `css` eintragen und unten auf „Watch Sass" klicken.
-
-Teste, ob es läuft: Ändere in `_variablen.scss` `$limette` auf `#ff0000`,
-speichere, lade die Seite neu. Ist der Knopf oben rechts rot, passt alles –
-dann den Wert wieder zurücksetzen.
-
-> **Wichtig:** `css/stil.css` bearbeitest du ab jetzt **nie** von Hand.
+> **Wichtig:** `css/style.css` bearbeitest du ab jetzt **nie** von Hand.
 > Die Datei wird bei jedem Speichern überschrieben.
 
 ---
 
 ## Die Schritte
 
-### Schritt 1 – Die drei Grunddateien lesen
-Bevor du etwas schreibst: Öffne `_variablen.scss`, `_mixins.scss` und
-`_basis.scss` und lies sie einmal durch. Dort stehen alle Farben, vier Mixins
-und die Grundeinstellungen. Du wirst sie ständig brauchen.
+### Schritt 1 – Die Grunddateien lesen
+Bevor du etwas schreibst: Öffne `_variablen.scss` und `_basis.scss` und lies sie
+einmal durch. Dort stehen alle Farben, Abstände, Breakpoints und die
+Grundeinstellungen. Du wirst sie ständig brauchen – und du darfst sie auch
+anpassen, wenn dir etwas besser gefällt.
 
-Beantworte für dich: Was macht `@include m.ab("lg") { … }`? Und warum steht in
-`_basis.scss` `--bs-link-color` statt `a { color: … }`?
+Beantworte für dich: Warum steht in `_basis.scss` `--bs-link-color` statt
+`a { color: … }`?
 
-### Schritt 2 – Held
-Der erste eigene Abschnitt in `stil.scss`. Das Hintergrundbild kommt aus dem
+### Schritt 2 – Die vier Mixins schreiben
+`_mixins.scss` ist leer. Drin stehen nur die Beschreibungen, was die vier
+Mixins können müssen: `ab()`, `flaeche()`, `kasten()` und `anheben()`.
+Schreib sie, bevor du mit den Komponenten anfängst – du brauchst sie danach
+auf jeder Seite.
+
+Das wichtigste ist `ab()`. Damit ersetzt du jede eigene Media Query:
+
+```scss
+.held {
+  min-height: 62vh;
+
+  @include m.ab("lg") {
+    min-height: 78vh;
+  }
+}
+```
+
+Dafür brauchst du zwei Dinge aus dem Spickzettel: `@content` für den Block in
+den geschweiften Klammern und `map.get()`, um die Breite über den Namen aus
+`$bp` zu holen.
+
+Wenn die vier stehen, geh zurück in `style.scss`: An zwei Stellen stehen dort
+noch zwei einzelne Zeilen mit dem Kommentar `// später: @include m.flaeche(…)`.
+Tausch sie gegen den Mixin-Aufruf. Das CSS danach muss gleich aussehen – wenn
+die Seite sich verändert, stimmt etwas mit deinem Mixin nicht.
+
+### Schritt 3 – Held
+Der erste eigene Abschnitt in `style.scss`. Das Hintergrundbild kommt aus dem
 SCSS, nicht aus dem HTML:
 
 ```scss
@@ -85,7 +102,7 @@ Zwei halbdurchsichtige Petroltöne im Verlauf sorgen dafür, dass die weiße
 Schrift lesbar bleibt. Für die größere Mindesthöhe ab Laptop nimmst du das
 Mixin `ab("lg")` – **keine eigene `@media`-Regel**.
 
-### Schritt 3 – BEM üben: Merkmale und Schritte
+### Schritt 4 – BEM üben: Merkmale und Schritte
 Vier Kästen mit Icon, danach drei nummerierte Kästen. Beide bauen auf demselben
 Muster auf:
 
@@ -105,18 +122,18 @@ Für den Hebe-Effekt beim Überfahren gibt es das Mixin `anheben`. Schreib die
 Bewegung nicht selbst – und achte darauf, dass jede Hover-Änderung weich
 überblendet (300 ms, steckt schon in `$uebergang`).
 
-### Schritt 4 – Raster mit Bootstrap
+### Schritt 5 – Raster mit Bootstrap
 Die Kästen selbst sind deine Komponenten, die Anordnung macht Bootstrap:
 `container` → `row g-4` → `col-6 col-lg-3`. Schreib dafür **kein** eigenes
 `display: grid`.
 
-### Schritt 5 – Karten, Stimmen, Band
+### Schritt 6 – Karten, Stimmen, Band
 Die Verleih-Vorschau nutzt Bootstraps `card`, die Zitate deine eigene
 Komponente `.stimme`. Das ist genau die Entscheidung, um die es geht:
 Gibt es das Bauteil bei Bootstrap, nimm es. Gibt es das Aussehen nicht,
 bau eine eigene Klasse.
 
-### Schritt 6 – Markenleiste und Leistungsliste
+### Schritt 7 – Markenleiste und Leistungsliste
 Zwei Abschnitte, die ohne Bootstrap-Bauteil auskommen – fast.
 
 Die **Markenleiste** ist ein schmaler Streifen unter dem Held: links eine kleine
@@ -136,7 +153,7 @@ Arbeit, Dauer und Preis ist dann wieder deine Sache:
 }
 ```
 
-### Schritt 7 – Galerie und Anfahrt
+### Schritt 8 – Galerie und Anfahrt
 Das **Karussell** ist das erste Bauteil, das du nur über `data-bs-`-Attribute
 steuerst – ohne eine Zeile eigenes JavaScript:
 
@@ -162,12 +179,12 @@ passt als Flexbox: die Öffnungszeiten als `dl` mit zwei Spalten.
 }
 ```
 
-### Schritt 8 – Kopf und Fuß auf alle Seiten
+### Schritt 9 – Kopf und Fuß auf alle Seiten
 Jetzt die vier Unterseiten anlegen. Kopf und Fuß von `index.html` übernehmen
 und pro Seite nur den aktiven Menüpunkt umhängen (`.active` plus
 `aria-current="page"` am Link der jeweiligen Seite).
 
-### Schritt 9 – Werkstattseite
+### Schritt 10 – Werkstattseite
 - Seitenkopf mit Brotkrumen
 - drei Blöcke aus Bild und Text; beim mittleren liegt das Bild ab `lg` rechts,
   ohne dass du die Reihenfolge im Quelltext änderst
@@ -175,20 +192,20 @@ und pro Seite nur den aktiven Menüpunkt umhängen (`.active` plus
 - vier Fragen als Akkordeon, immer nur eine offen, die erste beim Laden auf
 - ein Modal, das anzeigt, welche Leistung angeklickt wurde
 
-### Schritt 10 – Verleihseite
+### Schritt 11 – Verleihseite
 Drei Cards gleicher Höhe mit Abzeichen, danach zwei Reiter mit je einer
 Tabelle und ein Hinweis als Alert.
 
-### Schritt 11 – Über uns
+### Schritt 12 – Über uns
 Die Zeitleiste ist der kniffligste Teil: eine Liste ohne Punkte, die senkrechte
 Linie als `&::before` am Block, die Kreise als `&::before` am Eintrag. Der
 letzte Eintrag bekommt unten keinen Abstand mehr – dafür gibt es `&:last-child`.
 
-### Schritt 12 – Kontaktseite
+### Schritt 13 – Kontaktseite
 Formular im Raster, jedes Pflichtfeld mit eigener Fehlermeldung, dazu
 Bootstraps `needs-validation`. Das JavaScript ist vorgegeben.
 
-### Schritt 13 – Bootstrap umfärben
+### Schritt 14 – Bootstrap umfärben
 Zum Schluss die Knöpfe: Sie sind noch Bootstrap-Blau. Färbe sie über
 CSS-Variablen um, nicht mit `!important`:
 
@@ -202,7 +219,7 @@ CSS-Variablen um, nicht mit `!important`:
 Das `#{…}` braucht es, weil eine Sass-Variable in eine CSS-Variable
 hineingeschrieben wird.
 
-### Schritt 14 – Durchsehen
+### Schritt 15 – Durchsehen
 Fenster schmal ziehen, alle fünf Seiten durchklicken, Konsole mit F12 prüfen.
 
 ---
@@ -217,13 +234,14 @@ Fenster schmal ziehen, alle fünf Seiten durchklicken, Konsole mit F12 prüfen.
 - [ ] Das Formular meckert bei leeren Pflichtfeldern
 
 **SCSS**
-- [ ] In `stil.scss` steht **kein** einziger roher Farbwert – alles kommt aus `_variablen.scss`
+- [ ] In `style.scss` steht **kein** einziger roher Farbwert – alles kommt aus `_variablen.scss`
+- [ ] Deine vier Mixins stehen in `_mixins.scss` und werden auch überall benutzt
 - [ ] Du hast **keine** eigene `@media`-Regel geschrieben, nur `@include m.ab(…)`
 - [ ] Jeder Block ist nach BEM benannt: `.block`, `.block__element`, `.block--variante`
 - [ ] Die Verschachtelung ist nirgends tiefer als drei Ebenen
 - [ ] Jede Hover-Änderung blendet weich über
 - [ ] Du hast CSS-Grid nur dort benutzt, wo Bootstrap kein Raster anbietet
-- [ ] Du hast `css/stil.css` kein einziges Mal von Hand bearbeitet
+- [ ] Du hast `css/style.css` kein einziges Mal von Hand bearbeitet
 
 **Ergebnis**
 - [ ] Bei 390 px Breite scrollt keine Seite seitlich

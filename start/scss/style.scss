@@ -1,53 +1,66 @@
-@charset "UTF-8";
+// =========================================================
+//  Nabe 7 — Hauptdatei
+//  Wird zu css/style.css kompiliert und NACH Bootstrap geladen.
+//
+//  Den Kompiler einmal starten und laufen lassen:
+//  in VS Code unten auf „Watch Sass" klicken.
+//
+//  Abschnitt 2 und 3 sind fertig — als Vorlage für alles andere.
+//  Schau dir an, wie dort Variablen, Verschachtelung und BEM
+//  zusammenspielen, und baue die übrigen Abschnitte nach
+//  demselben Muster.
+//
+//  An zwei Stellen stehen unten noch zwei einzelne Zeilen, wo
+//  später @include m.flaeche(…) hingehört. Sobald dein Mixin
+//  steht, tauschst du sie aus — gesucht nach "flaeche" findest
+//  du beide sofort.
+// =========================================================
+@use "variablen" as v;
+@use "mixins" as m;
+
 /* ---------- 2. Hilfsklassen aus einer Schleife (fertig) ---------- */
-.marke--werkstatt {
-  color: #14505c;
-  border-color: #14505c;
-}
+// Aus der Map $akzente in _variablen.scss entstehen hier automatisch
+// sechs Klassen: .marke--werkstatt, .flaeche--werkstatt und so weiter.
+// Kommt eine Farbe in der Map dazu, entstehen die Klassen von allein.
+@each $name, $farbe in v.$akzente {
+  .marke--#{$name} {
+    color: $farbe;
+    border-color: $farbe;
+  }
 
-.flaeche--werkstatt {
-  background-color: #14505c;
-  color: #ffffff;
-}
-
-.marke--verleih {
-  color: #8ba617;
-  border-color: #8ba617;
-}
-
-.flaeche--verleih {
-  background-color: #8ba617;
-  color: #ffffff;
-}
-
-.marke--service {
-  color: #b4531f;
-  border-color: #b4531f;
-}
-
-.flaeche--service {
-  background-color: #b4531f;
-  color: #ffffff;
+  .flaeche--#{$name} {
+    // später: @include m.flaeche($farbe);
+    background-color: $farbe;
+    color: v.$weiss;
+  }
 }
 
 /* ---------- 3. Kopf (fertig — als Vorlage) ---------- */
 .kopf {
-  background-color: #0d3a44;
-  color: #ffffff;
-}
-.kopf__marke img {
-  width: auto;
-  height: 38px;
-}
-.kopf .nav-link {
-  color: rgba(246, 242, 233, 0.85);
-  font-weight: 600;
-}
-.kopf .nav-link:hover, .kopf .nav-link:focus {
-  color: #c6d94e;
-}
-.kopf .nav-link.active {
-  color: #c6d94e;
+  // später: @include m.flaeche(v.$petrol-dunkel);
+  background-color: v.$petrol-dunkel;
+  color: v.$weiss;
+
+  // & steht für .kopf — daraus wird .kopf__marke
+  &__marke img {
+    width: auto;
+    height: 38px;
+  }
+
+  // Verschachtelte Bootstrap-Klasse: gilt nur innerhalb von .kopf
+  .nav-link {
+    color: rgba(v.$sand, .85);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      color: v.$limette;
+    }
+
+    &.active {
+      color: v.$limette;
+    }
+  }
 }
 
 /* ---------- 4. Fuß ----------
@@ -56,6 +69,7 @@
    .fuss__schluss     Zeile ganz unten, oben abgetrennt durch eine dünne Linie
    Links im Fuß: hell, ohne Unterstrich, beim Überfahren limettenfarben.
 */
+
 /* ---------- 5. Held ----------
    Dunkle Fläche über dem Bild img/hero.jpg.
    Das Bild kommt als background-image, darüber ein linear-gradient
@@ -63,57 +77,68 @@
    Mindesthöhe etwa 62vh, ab lg mehr — dafür das Mixin ab("lg") nutzen.
    Elemente: .held__kicker (Pille mit Rahmen), .held__titel, .held__text
 */
+
 /* ---------- 6. Merkmale ----------
    .merkmal           weißer Kasten, volle Höhe, oben eine limettenfarbene Kante
    .merkmal__icon     34 × 34
    .merkmal__titel, .merkmal__text
    Beim Überfahren hebt sich der Kasten leicht an — dafür gibt es ein Mixin.
 */
+
 /* ---------- 7. Schritte ----------
    .schritt           sandfarbener Kasten mit runden Ecken
    .schritt__nummer   runder Kreis mit der Ziffer, sitzt halb über dem Kasten
                       (position: absolute am Kreis, position: relative am Kasten)
    .schritt__titel, .schritt__text
 */
+
 /* ---------- 8. Stimmen ----------
    .stimme            weißer Kasten mit Schatten, volle Höhe
    .stimme__sterne    fünf Icons nebeneinander, je 18 × 18
    .stimme__text, .stimme__name
 */
+
 /* ---------- 9. Band ----------
    .band              limettenfarbener Streifen quer über die Seite
    .band__titel, .band__text   dunkle Schrift auf hellem Grund
 */
+
 /* ---------- 10. Seitenkopf der Unterseiten ----------
    .seitenkopf        petrolfarbene Fläche mit Brotkrumen, Überschrift, Einleitung
    .seitenkopf__titel, .seitenkopf__text
    Die Brotkrumen von Bootstrap brauchen helle Links und ein helles Trennzeichen
    (--bs-breadcrumb-divider-color).
 */
+
 /* ---------- 11. Zeitleiste ----------
    .zeitleiste           Liste ohne Punkte, links Platz für die Linie
    &::before             die senkrechte Linie
    .zeitleiste__punkt    ein Eintrag, mit eigenem Kreis als ::before
    .zeitleiste__jahr     Jahreszahl, limettengrün und fett
 */
+
 /* ---------- 12. Zahlen ----------
    .zahl, .zahl__wert, .zahl__text
    Die große Zahl darf mit clamp() mitwachsen.
 */
+
 /* ---------- 13. Team ----------
    .person, .person__bild, .person__inhalt,
    .person__name, .person__rolle, .person__text
    Gleicher Hebe-Effekt wie bei den Merkmalen, nur etwas kleiner.
 */
+
 /* ---------- 14. Preisliste ----------
    .preisliste            Tabelle mit petrolfarbener Kopfzeile
    .preisliste__preis     Preis fett, petrol, kein Zeilenumbruch
 */
+
 /* ---------- 15. Kontaktzeile ----------
    .kontaktzeile, .kontaktzeile__icon,
    .kontaktzeile__titel, .kontaktzeile__text
    Icon und Text nebeneinander, das Icon darf nicht schrumpfen.
 */
+
 /* ---------- 16. Markenleiste ----------
    .marken              weißer Streifen, Abstand oben und unten,
                         unten eine 1px-Linie in $grau-hell
@@ -123,6 +148,7 @@
    Den Bootstrap-Container darfst du hier selbst zur Flexbox machen:
    am Handy untereinander, ab md nebeneinander — dafür ab("md") nutzen.
 */
+
 /* ---------- 17. Leistungsliste ----------
    .leistungen__zeile    Flexbox mit Umbruch: Name, Dauer, Preis in einer Zeile
    .leistungen__name     nimmt den freien Platz ein (flex), halbfett
@@ -131,6 +157,7 @@
    Die Linien zwischen den Zeilen kommen schon von list-group-flush;
    färbe sie mit border-color auf $grau-hell um.
 */
+
 /* ---------- 18. Galerie ----------
    .galerie              dunkle Fläche in $petrol-dunkel — dafür gibt es ein Mixin
    .galerie__kicker      limettenfarbene Überzeile in Großbuchstaben
@@ -141,8 +168,10 @@
                          (display: none) — stell sie wieder auf display: block,
                          zieh sie mit right/bottom/left auf die volle Breite
                          und leg einen linear-gradient von durchsichtig nach
-                         dunkel darunter, damit der Text lesbar bleibt.
+                         dunkel darunter, damit der Text lesbar bleibt. Lass unten
+                         genug Platz, damit die Punkte nicht im Text liegen.
 */
+
 /* ---------- 19. Öffnungszeiten ----------
    .zeiten               die Beschreibungsliste als CSS-Raster:
                          display: grid und grid-template-columns: auto 1fr,
@@ -150,6 +179,7 @@
    dt                    halbfett und dunkel
    dd                    grau, rechtsbündig, kein margin-bottom
 */
+
 /* ---------- 20. Bootstrap in unseren Farben ----------
    Die Knöpfe sind noch Bootstrap-Blau. Färbe sie um, ohne !important:
    .btn-primary, .btn-warning, .btn-dark, .btn-outline-dark

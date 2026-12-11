@@ -1,42 +1,61 @@
 // =========================================================
 //  Mixins — wiederkehrende Regelblöcke mit einem Namen
+//
+//  Diese Datei schreibst du selbst. Vier Mixins brauchst du
+//  im ganzen Projekt immer wieder; wie ein Mixin aufgebaut
+//  ist, steht im SPICKZETTEL.
+//
+//  Eingebunden ist die Datei schon:
+//  in style.scss steht @use "mixins" as m;
+//  Du rufst sie also als m.name(…) auf.
 // =========================================================
 @use "sass:map";
 @use "variablen" as v;
 
-// Media Query über den Namen des Breakpoints:  @include ab("md") { … }
-@mixin ab($name) {
-  $breite: map.get(v.$bp, $name);
 
-  @if $breite == null {
-    @error "Unbekannter Breakpoint: #{$name}";
-  }
+// ---------- 1. ab($name) ----------
+// Eine Media Query über den Namen des Breakpoints, damit nirgends
+// eine Pixelzahl im Code steht:
+//
+//   .held {
+//     min-height: 62vh;
+//
+//     @include m.ab("lg") {
+//       min-height: 78vh;
+//     }
+//   }
+//
+// Die Breiten stehen als Map $bp in _variablen.scss — hol dir die
+// passende mit map.get() heraus. Was zwischen den geschweiften
+// Klammern steht, landet über @content in der Media Query.
+// Gib einen @error aus, wenn der Name nicht in der Map steht;
+// dann merkst du Tippfehler sofort.
 
-  @media (min-width: $breite) {
-    @content;
-  }
-}
 
-// Farbfläche mit passender Schriftfarbe
-@mixin flaeche($hintergrund, $text: v.$weiss) {
-  background-color: $hintergrund;
-  color: $text;
-}
+// ---------- 2. flaeche($hintergrund, $text) ----------
+// Farbfläche mit passender Schriftfarbe, zwei Zeilen:
+//
+//   .kopf { @include m.flaeche(v.$petrol-dunkel); }
+//   .band { @include m.flaeche(v.$limette, v.$anthrazit); }
+//
+// $text bekommt einen Vorgabewert (weiß), damit man ihn
+// meistens weglassen kann.
 
-// Karte: weißer Kasten mit Rundung und Schatten
-@mixin kasten($polster: 1.75rem) {
-  padding: $polster;
-  background-color: v.$weiss;
-  border-radius: v.$radius;
-  box-shadow: v.$schatten;
-}
 
-// Hebt ein Element beim Überfahren leicht an
-@mixin anheben($weg: 4px) {
-  transition: transform v.$uebergang, box-shadow v.$uebergang;
+// ---------- 3. kasten($polster) ----------
+// Der weiße Kasten, den fast jede Komponente benutzt:
+// Innenabstand, weißer Grund, runde Ecken, Schatten.
+// Radius und Schatten stehen als Variablen bereit.
+// $polster hat einen Vorgabewert von 1.75rem.
 
-  &:hover {
-    transform: translateY(-$weg);
-    box-shadow: 0 18px 40px rgba(v.$petrol-dunkel, .18);
-  }
-}
+
+// ---------- 4. anheben($weg) ----------
+// Hebt ein Element beim Überfahren leicht an:
+//
+//   .merkmal { @include m.anheben; }
+//   .person  { @include m.anheben(3px); }
+//
+// Das Mixin enthält den Übergang und darin eine &:hover-Regel,
+// die das Element um $weg nach oben schiebt und den Schatten
+// kräftiger macht. Vorgabewert 4px.
+// Denk an $uebergang — jede Hover-Änderung blendet weich über.

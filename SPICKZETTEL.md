@@ -8,11 +8,13 @@ Hier geht es nur um SCSS.
 SCSS ist CSS mit ein paar Zusätzen. Jede gültige CSS-Datei ist auch gültiges
 SCSS. Der Kompiler übersetzt es in normales CSS, das der Browser versteht.
 
-```bash
-sass --watch scss/stil.scss css/stil.css
-```
+In VS Code macht das die Erweiterung „Live Sass Compiler": einmal auf
+**„Watch Sass"** klicken, dann entsteht `css/style.css` bei jedem Speichern neu.
+Im Terminal wäre dasselbe:
 
-`--watch` heißt: läuft weiter und übersetzt bei jedem Speichern neu.
+```bash
+sass --watch scss/style.scss css/style.css
+```
 
 ## Variablen
 
@@ -95,24 +97,24 @@ Das `as v` ist ein Kürzel. Ohne Kürzel müsstest du `variablen.$sand` schreibe
 Ein Mixin ist ein Block aus Regeln mit einem Namen:
 
 ```scss
-@mixin flaeche($hintergrund, $text: #fff) {
-  background-color: $hintergrund;
-  color: $text;
+@mixin rand($farbe, $breite: 2px) {
+  border: $breite solid $farbe;
+  border-radius: $radius;
 }
 
-.band { @include flaeche($limette, $anthrazit); }
-.kopf { @include flaeche($petrol-dunkel); }   // $text bleibt weiß
+.kachel { @include rand($limette, 4px); }
+.notiz  { @include rand($grau-hell); }        // $breite bleibt 2px
 ```
 
-`$text: #fff` ist ein Vorgabewert – wer nichts übergibt, bekommt ihn.
+`$breite: 2px` ist ein Vorgabewert – wer nichts übergibt, bekommt ihn.
 
 ### Mixin mit `@content`
 
 So baut man eigene Media Queries:
 
 ```scss
-@mixin ab($name) {
-  @media (min-width: map.get($bp, $name)) {
+@mixin ab-breite($breite) {
+  @media (min-width: $breite) {
     @content;                     // hier landet, was zwischen { } steht
   }
 }
@@ -120,7 +122,7 @@ So baut man eigene Media Queries:
 .held {
   min-height: 62vh;
 
-  @include ab("lg") {
+  @include ab-breite(992px) {
     min-height: 78vh;
   }
 }
@@ -128,6 +130,10 @@ So baut man eigene Media Queries:
 
 Der Breakpoint steht dadurch **an** der Komponente und nicht irgendwo unten in
 einem Media-Query-Block.
+
+Schöner wird es, wenn du statt der Pixelzahl den Namen übergibst – `ab("lg")` –
+und die Breite im Mixin aus der Map `$bp` holst. Wie man aus einer Map einen
+Wert holt, steht im nächsten Abschnitt.
 
 ## Maps und Schleifen
 
@@ -146,6 +152,22 @@ $akzente: (
 
 Daraus entstehen `.marke--werkstatt` und `.marke--verleih`. Kommt ein Eintrag
 in die Map, entsteht die Klasse von allein.
+
+Einen einzelnen Wert holst du mit `map.get()`. Dafür muss ganz oben in der Datei
+`@use "sass:map";` stehen:
+
+```scss
+@use "sass:map";
+
+$bp: ("md": 768px, "lg": 992px);
+
+.beispiel {
+  width: map.get($bp, "lg");    // 992px
+}
+```
+
+Steht der Schlüssel nicht in der Map, kommt `null` heraus – ohne Fehlermeldung.
+Mit `@if … @error "…"` kannst du dir eine schreiben.
 
 Das `#{…}` heißt Interpolation: „setz hier den Wert ein". Man braucht es
 überall dort, wo eine Variable nicht als Wert, sondern als **Text** gebraucht
@@ -188,7 +210,7 @@ Spart Tipparbeit, ist aber Geschmackssache.
 
 | Fehler | Was passiert | Lösung |
 |---|---|---|
-| `css/stil.css` von Hand bearbeitet | Änderung ist beim nächsten Speichern weg | immer im SCSS arbeiten |
+| `css/style.css` von Hand bearbeitet | Änderung ist beim nächsten Speichern weg | immer im SCSS arbeiten |
 | `@use` steht nicht ganz oben | Fehlermeldung beim Übersetzen | `@use` gehört in die ersten Zeilen |
 | Variable ohne Kürzel benutzt | „Undefined variable" | `v.$petrol` statt `$petrol` |
 | `--bs-btn-bg: $petrol;` | Browser ignoriert die Zeile | `#{$petrol}` schreiben |

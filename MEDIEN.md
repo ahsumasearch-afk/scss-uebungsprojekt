@@ -128,8 +128,8 @@ CSS-Datei in `css/` – gerechnet wird ab der **CSS**-Datei.
 ## Drei Stolperstellen
 
 **1. Pfade.** Im HTML `src="img/bild.jpg"` ohne Schrägstrich am Anfang.
-Im SCSS `url("../img/hero.jpg")` – der Pfad wird von `css/stil.css` aus
-gerechnet, nicht von `scss/stil.scss`.
+Im SCSS `url("../img/hero.jpg")` – der Pfad wird von `css/style.css` aus
+gerechnet, nicht von `scss/style.scss`.
 
 **2. Alt-Texte.** Jedes `<img>` braucht ein `alt`. Sagt das Bild etwas aus,
 beschreib es. Steht daneben derselbe Text – also bei allen Icons hier –,
