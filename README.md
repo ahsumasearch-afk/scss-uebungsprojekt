@@ -18,6 +18,7 @@ scss-uebungsprojekt/
 ├── BRIEFING.md       ← eine Seite: Auftrag, Regeln, Abgabe
 ├── AUFGABE.md        ← dieselbe Aufgabe in 15 Schritten, mit Checkliste
 ├── SPICKZETTEL.md    ← SCSS von Variablen bis @each, mit Fehlertabelle
+├── TEXTE.md          ← alle Texte der fünf Seiten, nach Abschnitt sortiert
 ├── MEDIEN.md         ← alle Bilder und Icons mit Einbinde-Code
 ├── medien.html       ← dieselbe Übersicht zum Anschauen
 ├── medien.zip        ← img/ und icons/ gebündelt

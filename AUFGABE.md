@@ -29,6 +29,7 @@ frag nach.
 **Was dir schon gegeben ist:**
 
 - alle Bilder und Icons in `start/img/` und `start/icons/`
+- sämtliche Texte in `TEXTE.md` – abtippen musst du nichts
 - `_variablen.scss` und `_basis.scss` – vollständig
 - `_mixins.scss` – leer, nur mit Beschreibung: die vier Mixins schreibst du selbst
 - in `style.scss` die Abschnitte 2 und 3 als Vorlage

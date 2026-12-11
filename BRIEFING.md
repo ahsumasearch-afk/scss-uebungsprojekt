@@ -56,6 +56,8 @@ Eine fertige Lösung zum Abgucken existiert nicht.
 
 ## Wenn du nicht weiterkommst
 
+- **[TEXTE.md](TEXTE.md)** – alle Texte der fünf Seiten, nach Abschnitt sortiert.
+  Von dort kopieren, nicht von den Screenshots abtippen.
 - **[SPICKZETTEL.md](SPICKZETTEL.md)** – SCSS von Variablen bis `@each`,
   hinten eine Tabelle mit den häufigsten Fehlern.
 - **[AUFGABE.md](AUFGABE.md)** – dieselbe Aufgabe in 15 Schritten, ausführlich.
