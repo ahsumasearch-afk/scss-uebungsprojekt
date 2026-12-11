@@ -1,0 +1,42 @@
+// =========================================================
+//  Mixins — wiederkehrende Regelblöcke mit einem Namen
+// =========================================================
+@use "sass:map";
+@use "variablen" as v;
+
+// Media Query über den Namen des Breakpoints:  @include ab("md") { … }
+@mixin ab($name) {
+  $breite: map.get(v.$bp, $name);
+
+  @if $breite == null {
+    @error "Unbekannter Breakpoint: #{$name}";
+  }
+
+  @media (min-width: $breite) {
+    @content;
+  }
+}
+
+// Farbfläche mit passender Schriftfarbe
+@mixin flaeche($hintergrund, $text: v.$weiss) {
+  background-color: $hintergrund;
+  color: $text;
+}
+
+// Karte: weißer Kasten mit Rundung und Schatten
+@mixin kasten($polster: 1.75rem) {
+  padding: $polster;
+  background-color: v.$weiss;
+  border-radius: v.$radius;
+  box-shadow: v.$schatten;
+}
+
+// Hebt ein Element beim Überfahren leicht an
+@mixin anheben($weg: 4px) {
+  transition: transform v.$uebergang, box-shadow v.$uebergang;
+
+  &:hover {
+    transform: translateY(-$weg);
+    box-shadow: 0 18px 40px rgba(v.$petrol-dunkel, .18);
+  }
+}

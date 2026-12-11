@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nabe 7 – Fahrradwerkstatt und Verleih in Leipzig</title>
+  <link rel="icon" href="img/logo-dunkel.svg">
+  <!-- Bootstrap zuerst, danach das eigene Stylesheet -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/stil.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ======================================================
+     STARTSEITE
+     Der Kopf ist komplett fertig — HTML und das passende SCSS
+     (Abschnitt 3 in stil.scss). Er ist deine Vorlage für alles andere.
+     Vom Fuß ist nur das HTML da; seine Gestaltung ist deine erste
+     SCSS-Aufgabe (Abschnitt 4 in stil.scss).
+     Kopf und Fuß kommen später unverändert auf die anderen vier
+     Seiten — dort hängst du nur den aktiven Menüpunkt um.
+     Alles dazwischen baust du selbst.
+     Ziel: vorschau/start.jpg
+     ====================================================== -->
+
+<!-- ===== Kopf (fertig, HTML und SCSS) ===== -->
+<header class="kopf">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand kopf__marke" href="index.html">
+        <img src="img/logo.svg" alt="Nabe 7 Fahrradwerkstatt">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#hauptmenue"
+              aria-controls="hauptmenue" aria-expanded="false" aria-label="Menü anzeigen">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="hauptmenue">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Start</a></li>
+          <li class="nav-item"><a class="nav-link" href="werkstatt.html">Werkstatt</a></li>
+          <li class="nav-item"><a class="nav-link" href="verleih.html">Verleih</a></li>
+          <li class="nav-item"><a class="nav-link" href="ueber-uns.html">Über uns</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontakt.html">Kontakt</a></li>
+        </ul>
+        <a class="btn btn-warning ms-lg-4 mt-3 mt-lg-0" href="kontakt.html">Termin anfragen</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== 1. Held =====
+     Großes Bild im Hintergrund (img/hero.jpg, kommt aus dem SCSS),
+     darauf: kleine Pille mit „Plagwitz · seit 2016“, eine h1 über zwei
+     Zeilen, ein Absatz und zwei Knöpfe nebeneinander.
+     Der Text füllt nur die linken sieben von zwölf Spalten.
+-->
+
+<!-- ===== 2. Markenleiste =====
+     Schmaler weißer Streifen direkt unter dem Held, unten eine dünne Linie.
+     Links die kleine Zeile „Wir schrauben an“, rechts sechs Marken als
+     Liste ohne Punkte. Am Handy untereinander, ab md nebeneinander.
+     Marken: Gazelle, Shimano, Bosch eBike, Riese &amp; Müller, Babboe, Brose
+-->
+
+<!-- ===== 3. Merkmale =====
+     Vier Kästen mit Icon, Überschrift und einem Satz.
+     Handy zwei Spalten, ab lg vier.
+     Icons: schraubenschluessel, zahnrad, blitz, helm
+-->
+
+<!-- ===== 4. Schritte =====
+     Heller Abschnitt, Überzeile + h2, darunter drei nummerierte Kästen
+     („Rad vorbeibringen“, „Kostenvoranschlag“, „Abholen und los“).
+     Die Ziffer sitzt als Kreis halb über dem Kasten.
+-->
+
+<!-- ===== 5. Leistungen =====
+     Überschrift links, Knopf „Alle Preise ansehen“ rechts in derselben Zeile.
+     Darunter zwei Spalten mit je vier Zeilen aus Bootstraps Listengruppe
+     (Klassen list-group und list-group-flush am ul, list-group-item am li).
+     Jede Zeile nennt Arbeit, Dauer und Preis; die Preise stehen rechtsbündig.
+     Die acht Zeilen stehen in der Preistabelle auf werkstatt.html.
+-->
+
+<!-- ===== 6. Verleih-Vorschau =====
+     Überschrift links, Knopf rechts in derselben Zeile.
+     Darunter drei Bootstrap-Cards mit Bild, Text und Preis,
+     alle gleich hoch. Bilder: rad-stadt, rad-lasten, rad-ebike
+-->
+
+<!-- ===== 7. Galerie =====
+     Dunkler petrolfarbener Abschnitt mit einem Bootstrap-Karussell:
+     drei Bilder (galerie-1 bis galerie-3), Punkte zum Umschalten
+     (carousel-indicators), Pfeile links und rechts (carousel-control-prev
+     und carousel-control-next) und je eine Bildunterschrift (carousel-caption).
+     Mit data-bs-ride="carousel" läuft es von allein weiter.
+     Denk an die Beschriftungen für Screenreader (visually-hidden).
+-->
+
+<!-- ===== 8. Stimmen =====
+     Drei Zitate nebeneinander, je fünf Sterne (icons/stern.svg),
+     Zitat und Name.
+-->
+
+<!-- ===== 9. Anfahrt =====
+     Zwei Spalten, in der Mitte ausgerichtet: links img/karte.svg,
+     rechts Überzeile, h2, ein Absatz, die Öffnungszeiten als
+     Beschreibungsliste (dl mit dt und dd) und darunter zwei Knöpfe.
+     Zeiten: Montag bis Freitag 9–18 Uhr, Samstag 10–14 Uhr, Sonntag zu.
+-->
+
+<!-- ===== 10. Band =====
+     Limettenfarbener Streifen: links Überschrift und Satz,
+     rechts ein Knopf. Auf dem Handy untereinander.
+-->
+
+<!-- ===== Fuß (HTML fertig, Gestaltung ist Abschnitt 4 im SCSS) ===== -->
+<footer class="fuss">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <img src="img/logo.svg" alt="Nabe 7" height="42" class="mb-3">
+        <p class="mb-0">Ein Übungsprojekt für HTML, SCSS und Bootstrap 5. Die Werkstatt ist erfunden.</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h3 class="fuss__titel mb-3">Seiten</h3>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="index.html">Start</a></li>
+          <li class="mb-2"><a href="werkstatt.html">Werkstatt</a></li>
+          <li class="mb-2"><a href="verleih.html">Verleih</a></li>
+          <li class="mb-2"><a href="ueber-uns.html">Über uns</a></li>
+          <li class="mb-2"><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3">
+        <h3 class="fuss__titel mb-3">Werkstatt</h3>
+        <p class="mb-2">Nabegasse 7<br>04229 Leipzig</p>
+        <p class="mb-0"><a href="tel:+493411234567">0341 123 45 67</a></p>
+      </div>
+      <div class="col-md-2">
+        <h3 class="fuss__titel mb-3">Folgen</h3>
+        <div class="d-flex gap-3">
+          <a href="#" aria-label="Instagram"><img src="icons/instagram.svg" alt="" width="24" height="24"></a>
+          <a href="#" aria-label="Facebook"><img src="icons/facebook.svg" alt="" width="24" height="24"></a>
+        </div>
+      </div>
+    </div>
+    <p class="fuss__schluss mb-0">© 2026 Nabe 7 Fahrradwerkstatt</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

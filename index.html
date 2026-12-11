@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabe 7 – Übungsprojekt für HTML, SCSS und Bootstrap</title>
+<link rel="icon" href="start/img/logo-dunkel.svg">
+<style>
+  :root {
+    --petrol: #14505c;
+    --petrol-dunkel: #0d3a44;
+    --limette: #c6d94e;
+    --sand: #f6f2e9;
+    --anthrazit: #22282b;
+    --grau: #5d6a6e;
+    --grau-hell: #e3e8e8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background-color: var(--sand);
+    color: var(--anthrazit);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  .huelle {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  .kopf {
+    padding: 1.1rem 0;
+    background-color: var(--petrol-dunkel);
+  }
+
+  .kopf img {
+    display: block;
+    width: auto;
+    height: 38px;
+  }
+
+  .held {
+    padding: 3rem 0 2.5rem;
+    background-color: var(--petrol);
+    color: #fff;
+  }
+
+  .held h1 {
+    margin: 0 0 .75rem;
+    font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem);
+    line-height: 1.15;
+  }
+
+  .held p {
+    margin: 0;
+    color: rgba(246, 242, 233, .85);
+    font-size: 1.1rem;
+  }
+
+  .knoepfe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 1.75rem;
+  }
+
+  .knopf {
+    padding: .7rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: var(--limette);
+    color: var(--anthrazit);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+  }
+
+  .knopf:hover { background-color: #d6e676; }
+
+  .knopf--rand {
+    border-color: rgba(246, 242, 233, .55);
+    background-color: transparent;
+    color: #fff;
+  }
+
+  .knopf--rand:hover {
+    border-color: #fff;
+    background-color: rgba(255, 255, 255, .12);
+  }
+
+  main { padding: 3rem 0 4rem; }
+
+  h2 {
+    margin: 0 0 .35rem;
+    font-size: 1.6rem;
+  }
+
+  .vorspann {
+    margin: 0 0 2rem;
+    color: var(--grau);
+  }
+
+  .bilder {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 700px) {
+    .bilder { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .blatt {
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 12px 32px rgba(13, 58, 68, .12);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 300ms ease, box-shadow 300ms ease;
+  }
+
+  .blatt:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(13, 58, 68, .18);
+  }
+
+  .blatt__bild {
+    height: 230px;
+    overflow: hidden;
+    background-color: var(--grau-hell);
+  }
+
+  .blatt__bild img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .blatt__text {
+    padding: .9rem 1.1rem 1.1rem;
+  }
+
+  .blatt__titel {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .blatt__hinweis {
+    margin: .15rem 0 0;
+    color: var(--grau);
+    font-size: .9rem;
+  }
+
+  .kasten {
+    margin-top: 3rem;
+    padding: 1.5rem 1.75rem;
+    border-left: 4px solid var(--limette);
+    border-radius: 8px;
+    background-color: #fff;
+  }
+
+  .kasten h2 { font-size: 1.2rem; }
+  .kasten p:last-child { margin-bottom: 0; }
+
+  .fuss {
+    padding: 1.75rem 0;
+    background-color: var(--petrol-dunkel);
+    color: rgba(246, 242, 233, .75);
+    font-size: .9rem;
+  }
+
+  .fuss a { color: var(--limette); }
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="huelle">
+    <img src="start/img/logo.svg" alt="Nabe 7">
+  </div>
+</header>
+
+<section class="held">
+  <div class="huelle">
+    <h1>So soll deine Seite am Ende aussehen</h1>
+    <p>Fünf Seiten für eine Fahrradwerkstatt – gebaut mit HTML, SCSS und Bootstrap 5.</p>
+    <div class="knoepfe">
+      <a class="knopf" href="https://github.com/ahsumasearch-afk/scss-uebungsprojekt/blob/main/AUFGABE.md">Aufgabe lesen</a>
+      <a class="knopf knopf--rand" href="https://github.com/ahsumasearch-afk/scss-uebungsprojekt/blob/main/SPICKZETTEL.md">Spickzettel</a>
+      <a class="knopf knopf--rand" href="medien.html">Bilder und Icons</a>
+      <a class="knopf knopf--rand" href="https://github.com/ahsumasearch-afk/scss-uebungsprojekt/archive/refs/heads/main.zip">Projekt herunterladen</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="huelle">
+    <h2>Die fünf Seiten</h2>
+    <p class="vorspann">Zum Vergrößern anklicken. Danach baust du sie im Ordner <code>start/</code> nach.</p>
+
+    <div class="bilder">
+      <a class="blatt" href="vorschau/start.jpg">
+        <div class="blatt__bild"><img src="vorschau/start.jpg" alt="Startseite"></div>
+        <div class="blatt__text">
+          <p class="blatt__titel">Startseite</p>
+          <p class="blatt__hinweis">index.html</p>
+        </div>
+      </a>
+      <a class="blatt" href="vorschau/werkstatt.jpg">
+        <div class="blatt__bild"><img src="vorschau/werkstatt.jpg" alt="Werkstatt und Preise"></div>
+        <div class="blatt__text">
+          <p class="blatt__titel">Werkstatt und Preise</p>
+          <p class="blatt__hinweis">werkstatt.html</p>
+        </div>
+      </a>
+      <a class="blatt" href="vorschau/verleih.jpg">
+        <div class="blatt__bild"><img src="vorschau/verleih.jpg" alt="Verleih"></div>
+        <div class="blatt__text">
+          <p class="blatt__titel">Verleih</p>
+          <p class="blatt__hinweis">verleih.html</p>
+        </div>
+      </a>
+      <a class="blatt" href="vorschau/ueber-uns.jpg">
+        <div class="blatt__bild"><img src="vorschau/ueber-uns.jpg" alt="Über uns"></div>
+        <div class="blatt__text">
+          <p class="blatt__titel">Über uns</p>
+          <p class="blatt__hinweis">ueber-uns.html</p>
+        </div>
+      </a>
+      <a class="blatt" href="vorschau/kontakt.jpg">
+        <div class="blatt__bild"><img src="vorschau/kontakt.jpg" alt="Kontakt"></div>
+        <div class="blatt__text">
+          <p class="blatt__titel">Kontakt</p>
+          <p class="blatt__hinweis">kontakt.html</p>
+        </div>
+      </a>
+      <a class="blatt" href="vorschau/start-handy.jpg">
+        <div class="blatt__bild"><img src="vorschau/start-handy.jpg" alt="Startseite am Handy"></div>
+        <div class="blatt__text">
+          <p class="blatt__titel">Startseite am Handy</p>
+          <p class="blatt__hinweis">390 Pixel breit</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="kasten">
+      <h2>Wo ist die fertige Lösung?</h2>
+      <p>Die gibt es hier nicht. Dein Ziel sind die Bilder oben – der Rest steht in der
+      Aufgabe und im Spickzettel. Wenn du an einer Stelle wirklich feststeckst, frag
+      nach, statt abzuschreiben.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="fuss">
+  <div class="huelle">
+    Übungsprojekt · Fotos von <a href="https://www.pexels.com">Pexels</a>,
+    Icons von <a href="https://tabler.io/icons">Tabler</a>. Die Werkstatt Nabe 7 ist erfunden.
+  </div>
+</footer>
+
+</body>
+</html>

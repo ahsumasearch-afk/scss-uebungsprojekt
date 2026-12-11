@@ -1,0 +1,43 @@
+// =========================================================
+//  Basis — Grundeinstellungen und Bootstrap in unseren Farben
+// =========================================================
+@use "variablen" as v;
+
+// Bootstrap arbeitet mit CSS-Variablen. Wer sie überschreibt,
+// färbt das ganze Framework um, ohne eine Klasse anzufassen.
+:root {
+  --bs-body-font-family: #{v.$schrift};
+  --bs-body-color: #{v.$anthrazit};
+  --bs-body-bg: #{v.$weiss};
+  --bs-link-color: #{v.$petrol};
+  --bs-link-hover-color: #{v.$petrol-hell};
+  --bs-border-radius: #{v.$radius-klein};
+  --bs-border-color: #{v.$grau-hell};
+}
+
+body {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: v.$petrol-dunkel;
+}
+
+h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem); }
+h2 { font-size: clamp(1.6rem, 1.3rem + 1.3vw, 2.2rem); }
+h3 { font-size: 1.25rem; }
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+// Alle Links und Knöpfe weich überblenden
+a,
+.btn {
+  transition: color v.$uebergang, background-color v.$uebergang,
+              border-color v.$uebergang, transform v.$uebergang;
+}

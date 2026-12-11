@@ -1,0 +1,40 @@
+// =========================================================
+//  Variablen — hier stehen alle Werte, die mehrfach vorkommen
+//  Regel: Im restlichen SCSS taucht kein roher Farbwert mehr auf.
+// =========================================================
+
+// --- Farben ---
+$petrol:        #14505c;
+$petrol-dunkel: #0d3a44;
+$petrol-hell:   #1d6b7a;
+$limette:       #c6d94e;
+$limette-tief:  #8ba617;
+$sand:          #f6f2e9;
+$anthrazit:     #22282b;
+$grau:          #5d6a6e;
+$grau-hell:     #e3e8e8;
+$weiss:         #ffffff;
+
+// --- Akzentfarben für die Schleife in stil.scss ---
+$akzente: (
+  "werkstatt": $petrol,
+  "verleih":   $limette-tief,
+  "service":   #b4531f,
+);
+
+// --- Schrift ---
+$schrift: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+// --- Maße ---
+$radius:       14px;
+$radius-klein: 8px;
+$schatten:     0 12px 32px rgba($petrol-dunkel, .12);
+$uebergang:    300ms ease;
+
+// --- Breakpoints (dieselben Werte wie bei Bootstrap) ---
+$bp: (
+  "sm": 576px,
+  "md": 768px,
+  "lg": 992px,
+  "xl": 1200px,
+);

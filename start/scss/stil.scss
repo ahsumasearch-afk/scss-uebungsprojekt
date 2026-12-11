@@ -1,0 +1,180 @@
+// =========================================================
+//  Nabe 7 — Hauptdatei
+//  Wird zu css/stil.css kompiliert und NACH Bootstrap geladen.
+//
+//  Starte den Kompiler einmal und lass ihn laufen:
+//    sass --watch scss/stil.scss css/stil.css
+//
+//  Abschnitt 1 bis 3 sind fertig — als Vorlage für alles andere.
+//  Schau dir an, wie dort Variablen, Mixins, Verschachtelung
+//  und BEM zusammenspielen, und baue die übrigen Abschnitte
+//  nach demselben Muster.
+// =========================================================
+@use "variablen" as v;
+@use "mixins" as m;
+
+/* ---------- 2. Hilfsklassen aus einer Schleife (fertig) ---------- */
+// Aus der Map $akzente in _variablen.scss entstehen hier automatisch
+// sechs Klassen: .marke--werkstatt, .flaeche--werkstatt und so weiter.
+// Kommt eine Farbe in der Map dazu, entstehen die Klassen von allein.
+@each $name, $farbe in v.$akzente {
+  .marke--#{$name} {
+    color: $farbe;
+    border-color: $farbe;
+  }
+
+  .flaeche--#{$name} {
+    @include m.flaeche($farbe);
+  }
+}
+
+/* ---------- 3. Kopf (fertig — als Vorlage) ---------- */
+.kopf {
+  // Mixin statt zweier einzelner Zeilen
+  @include m.flaeche(v.$petrol-dunkel);
+
+  // & steht für .kopf — daraus wird .kopf__marke
+  &__marke img {
+    width: auto;
+    height: 38px;
+  }
+
+  // Verschachtelte Bootstrap-Klasse: gilt nur innerhalb von .kopf
+  .nav-link {
+    color: rgba(v.$sand, .85);
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+      color: v.$limette;
+    }
+
+    &.active {
+      color: v.$limette;
+    }
+  }
+}
+
+/* ---------- 4. Fuß ----------
+   .fuss              dunkle Fläche wie der Kopf, Abstand oben und unten
+   .fuss__titel       kleine Überschriften in Großbuchstaben
+   .fuss__schluss     Zeile ganz unten, oben abgetrennt durch eine dünne Linie
+   Links im Fuß: hell, ohne Unterstrich, beim Überfahren limettenfarben.
+*/
+
+/* ---------- 5. Held ----------
+   Dunkle Fläche über dem Bild img/hero.jpg.
+   Das Bild kommt als background-image, darüber ein linear-gradient
+   aus zwei halbdurchsichtigen Petroltönen, damit die Schrift lesbar bleibt.
+   Mindesthöhe etwa 62vh, ab lg mehr — dafür das Mixin ab("lg") nutzen.
+   Elemente: .held__kicker (Pille mit Rahmen), .held__titel, .held__text
+*/
+
+/* ---------- 6. Merkmale ----------
+   .merkmal           weißer Kasten, volle Höhe, oben eine limettenfarbene Kante
+   .merkmal__icon     34 × 34
+   .merkmal__titel, .merkmal__text
+   Beim Überfahren hebt sich der Kasten leicht an — dafür gibt es ein Mixin.
+*/
+
+/* ---------- 7. Schritte ----------
+   .schritt           sandfarbener Kasten mit runden Ecken
+   .schritt__nummer   runder Kreis mit der Ziffer, sitzt halb über dem Kasten
+                      (position: absolute am Kreis, position: relative am Kasten)
+   .schritt__titel, .schritt__text
+*/
+
+/* ---------- 8. Stimmen ----------
+   .stimme            weißer Kasten mit Schatten, volle Höhe
+   .stimme__sterne    fünf Icons nebeneinander, je 18 × 18
+   .stimme__text, .stimme__name
+*/
+
+/* ---------- 9. Band ----------
+   .band              limettenfarbener Streifen quer über die Seite
+   .band__titel, .band__text   dunkle Schrift auf hellem Grund
+*/
+
+/* ---------- 10. Seitenkopf der Unterseiten ----------
+   .seitenkopf        petrolfarbene Fläche mit Brotkrumen, Überschrift, Einleitung
+   .seitenkopf__titel, .seitenkopf__text
+   Die Brotkrumen von Bootstrap brauchen helle Links und ein helles Trennzeichen
+   (--bs-breadcrumb-divider-color).
+*/
+
+/* ---------- 11. Zeitleiste ----------
+   .zeitleiste           Liste ohne Punkte, links Platz für die Linie
+   &::before             die senkrechte Linie
+   .zeitleiste__punkt    ein Eintrag, mit eigenem Kreis als ::before
+   .zeitleiste__jahr     Jahreszahl, limettengrün und fett
+*/
+
+/* ---------- 12. Zahlen ----------
+   .zahl, .zahl__wert, .zahl__text
+   Die große Zahl darf mit clamp() mitwachsen.
+*/
+
+/* ---------- 13. Team ----------
+   .person, .person__bild, .person__inhalt,
+   .person__name, .person__rolle, .person__text
+   Gleicher Hebe-Effekt wie bei den Merkmalen, nur etwas kleiner.
+*/
+
+/* ---------- 14. Preisliste ----------
+   .preisliste            Tabelle mit petrolfarbener Kopfzeile
+   .preisliste__preis     Preis fett, petrol, kein Zeilenumbruch
+*/
+
+/* ---------- 15. Kontaktzeile ----------
+   .kontaktzeile, .kontaktzeile__icon,
+   .kontaktzeile__titel, .kontaktzeile__text
+   Icon und Text nebeneinander, das Icon darf nicht schrumpfen.
+*/
+
+/* ---------- 16. Markenleiste ----------
+   .marken              weißer Streifen, Abstand oben und unten,
+                        unten eine 1px-Linie in $grau-hell
+   .marken__text        kleine graue Zeile in Großbuchstaben, bricht nicht um
+   .marken__liste       Liste ohne Punkte, als Flexbox mit Umbruch und gap;
+                        die li werden fett und beim Überfahren petrol
+   Den Bootstrap-Container darfst du hier selbst zur Flexbox machen:
+   am Handy untereinander, ab md nebeneinander — dafür ab("md") nutzen.
+*/
+
+/* ---------- 17. Leistungsliste ----------
+   .leistungen__zeile    Flexbox mit Umbruch: Name, Dauer, Preis in einer Zeile
+   .leistungen__name     nimmt den freien Platz ein (flex), halbfett
+   .leistungen__dauer    kleiner und grau
+   .leistungen__preis    petrol, fett, rechtsbündig, kein Zeilenumbruch
+   Die Linien zwischen den Zeilen kommen schon von list-group-flush;
+   färbe sie mit border-color auf $grau-hell um.
+*/
+
+/* ---------- 18. Galerie ----------
+   .galerie              dunkle Fläche in $petrol-dunkel — dafür gibt es ein Mixin
+   .galerie__kicker      limettenfarbene Überzeile in Großbuchstaben
+   .galerie__titel       h2 auf der dunklen Fläche
+   .galerie__rahmen      runde Ecken und Schatten; damit die Ecken auch die
+                         Bilder beschneiden, braucht es overflow: hidden
+   .galerie__bildtext    Bootstrap blendet .carousel-caption am Handy aus
+                         (display: none) — stell sie wieder auf display: block,
+                         zieh sie mit right/bottom/left auf die volle Breite
+                         und leg einen linear-gradient von durchsichtig nach
+                         dunkel darunter, damit der Text lesbar bleibt. Lass unten
+                         genug Platz, damit die Punkte nicht im Text liegen.
+*/
+
+/* ---------- 19. Öffnungszeiten ----------
+   .zeiten               die Beschreibungsliste als CSS-Raster:
+                         display: grid und grid-template-columns: auto 1fr,
+                         dazu gap für die Abstände
+   dt                    halbfett und dunkel
+   dd                    grau, rechtsbündig, kein margin-bottom
+*/
+
+/* ---------- 20. Bootstrap in unseren Farben ----------
+   Die Knöpfe sind noch Bootstrap-Blau. Färbe sie um, ohne !important:
+   .btn-primary, .btn-warning, .btn-dark, .btn-outline-dark
+   bekommen eigene Werte für --bs-btn-bg, --bs-btn-hover-bg und so weiter.
+   Dasselbe für .accordion (--bs-accordion-active-bg) und .nav-tabs.
+*/
