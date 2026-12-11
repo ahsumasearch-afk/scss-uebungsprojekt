@@ -4,6 +4,8 @@ Du baust die Website einer Fahrradwerkstatt nach: eine Startseite und vier
 Unterseiten. Neu gegenüber den letzten beiden Projekten ist **SCSS** – du
 schreibst also kein CSS mehr direkt, sondern lässt es erzeugen.
 
+Die Kurzfassung auf einer Seite steht in **[BRIEFING.md](BRIEFING.md)**.
+
 **Zeitrahmen:** 16 Stunden (2 Arbeitstage), gut auf mehrere Tage aufteilbar.
 **Voraussetzung:** HTML, CSS und die Bootstrap-Grundlagen aus dem Hostel-Projekt.
 

@@ -15,7 +15,8 @@ Installiert werden muss nur ein Sass-Kompiler.
 
 ```
 scss-uebungsprojekt/
-├── AUFGABE.md        ← Aufgabenstellung in 15 Schritten, mit Checkliste
+├── BRIEFING.md       ← eine Seite: Auftrag, Regeln, Abgabe
+├── AUFGABE.md        ← dieselbe Aufgabe in 15 Schritten, mit Checkliste
 ├── SPICKZETTEL.md    ← SCSS von Variablen bis @each, mit Fehlertabelle
 ├── MEDIEN.md         ← alle Bilder und Icons mit Einbinde-Code
 ├── medien.html       ← dieselbe Übersicht zum Anschauen
@@ -78,7 +79,8 @@ sass --watch scss/style.scss css/style.css
 1. Repo herunterladen (**Code → Download ZIP**) und entpacken.
 2. Die [Screenshots](https://ahsumasearch-afk.github.io/scss-uebungsprojekt/) ansehen –
    so soll es am Ende aussehen.
-3. `AUFGABE.md` lesen, `SPICKZETTEL.md` daneben offen lassen.
+3. `BRIEFING.md` lesen, `SPICKZETTEL.md` daneben offen lassen.
+   Wer es Schritt für Schritt will, nimmt `AUFGABE.md`.
 4. Sass starten und in `start/` arbeiten.
 
 ## Lizenz
